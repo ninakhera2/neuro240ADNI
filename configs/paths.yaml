@@ -1,0 +1,16 @@
+# Edit data_root to wherever ADNI data lives (local disk or FASRC scratch).
+data_root: data
+raw_fmri: ${data_root}/raw/fmri
+raw_t1: ${data_root}/raw/t1
+tables: ${data_root}/tables
+bids: ${data_root}/bids
+derivatives: ${data_root}/derivatives
+
+matching:
+  visit_window_days: 90
+
+splits:
+  seed: 42
+  train: 0.70
+  val: 0.15
+  test: 0.15

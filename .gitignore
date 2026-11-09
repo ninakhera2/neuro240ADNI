@@ -1,0 +1,41 @@
+# ---- ADNI DATA: NEVER COMMIT (ADNI Data Use Agreement) ----
+data/
+*.dcm
+*.DCM
+*.nii
+*.nii.gz
+*.mgz
+*.zip
+*.tar
+*.tar.gz
+*.h5
+*.hdf5
+*.npy
+*.npz
+# ADNI tables (ADNIMERGE, DXSUM, CDR, PTDEMOG, collection metadata, ...)
+*.csv
+*.tsv
+*.xlsx
+*.rda
+*.RData
+
+# Model outputs
+checkpoints/
+runs/
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
