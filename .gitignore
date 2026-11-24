@@ -1,5 +1,5 @@
 # ---- ADNI DATA: NEVER COMMIT (ADNI Data Use Agreement) ----
-data/
+/data/
 *.dcm
 *.DCM
 *.nii

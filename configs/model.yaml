@@ -1,0 +1,29 @@
+# 3D CNN: ALFF + fALFF (MNI, 3 mm) -> CDR-SB (regression) + CN/MCI/AD (classification)
+
+data:
+  cohort: data/tables/cohort.csv          # from src/data/select_subjects.py
+  maps_dir: data/derivatives/alff         # expects {Subject}_alff.nii.gz and {Subject}_falff.nii.gz
+  channels: [alff, falff]
+  mask: null                              # path to a 3 mm brain mask; null = voxels nonzero in every map
+
+model:
+  channels: [8, 16, 32, 64]               # one conv block per entry (conv -> InstanceNorm -> ReLU -> MaxPool)
+  dropout: 0.5
+
+train:
+  folds: 5                                # outer CV, split by participant, stratified by diagnosis
+  val_frac: 0.15                          # share of each training fold held out for early stopping
+  epochs: 100
+  patience: 15                            # early-stopping patience (epochs)
+  batch_size: 6
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  cls_weight: 1.0                         # total loss = MSE(CDR-SB, standardized) + cls_weight * CE(DX)
+  seed: 42
+
+augment:
+  flip_lr_prob: 0.5                       # mirror left-right
+  max_shift: 2                            # random translation, voxels (= 6 mm at 3 mm)
+  noise_std: 0.05                         # Gaussian noise on z-scored maps
+
+output_dir: outputs/cnn3d
