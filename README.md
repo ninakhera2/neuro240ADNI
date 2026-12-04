@@ -2,6 +2,8 @@
 
 Course project (educational use only). A 3D CNN trained on voxelwise ALFF maps from ADNI-2/3 resting-state fMRI to predict **CDR-SB** (regression, evaluated by MSE), with secondary **CN / MCI / AD** classification. Compared against a ridge/logistic baseline on region-level features.
 
+**Results so far: see [RESULTS.md](RESULTS.md).**
+
 ## Data
 
 **This repository contains no ADNI data.** ADNI data cannot be redistributed under the ADNI Data Use Agreement. To reproduce the project, request access at [ida.loni.usc.edu](https://ida.loni.usc.edu) and download the following into `data/` (which is git-ignored):
