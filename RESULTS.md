@@ -30,8 +30,53 @@ noise rather than driving the result. Mean FD still correlates weakly with CDR-S
 
 ### Re-runs on n = 111
 
-Confound check, interpretability and transformer v2 are being re-run on n = 111 (`scripts/run_n111.sh` →
-`outputs/n111/`). Results will be added here; until then the sections below marked n = 117 are the latest.
+`scripts/run_n111.sh` → `outputs/n111/`. Same folds and settings as n = 117; FC/ALFF read from
+`data/derivatives/roi_v2_n111` (subset to the cohort, in cohort order).
+
+**Confound check** (`outputs/n111/confound_check/`)
+
+| Features | CN vs AD AUC | CDR-SB r | CN/MCI/AD bal. acc. |
+|---|---|---|---|
+| Scanner + protocol + FD only | .687 | .193 | .472 |
+| Age + sex + confounds | .698 | .279 | .479 |
+| FC, not deconfounded | .927 | .525 | .453 |
+| ALFF, deconf. | .398 | .052 | .290 |
+| FC, deconf. | .822 (p = .01) | .395 (p = .01) | .409 (p = .10) |
+| FC, deconf. + age/sex | .778 (p = .01) | .330 (p = .01) | .399 (p = .06) |
+
+Scanner maker is still decodable from the features (balanced acc. ALFF .83, FC .72; chance .33), so the
+un-deconfounded FC numbers are inflated. ALFF carries no signal once scanner is removed. Three-class diagnosis is
+not significant.
+
+**Interpretability** (`outputs/n111/interpret/`, figures in `outputs/n111/figures/`; relative FC, controlling
+scanner, protocol, FD, age, sex and global FC; FDR over 28 network pairs). CDR-SB and CN-vs-AD patterns agree
+(r = .91). The n = 117 findings replicate:
+
+| Network pair | Partial r with CDR-SB | q | AD vs CN t | q |
+|---|---|---|---|---|
+| Control–Default | **+.447** | < .001 | +4.54 | .001 |
+| Visual–Somatomotor | **−.332** | .009 | −2.78 | .049 |
+| Within Control | **+.287** | .031 | +2.29 | .079 |
+| Within Somatomotor | −.246 | .057 | −3.03 | .032 |
+| Somatomotor–Salience/Ventral attention | −.214 | .094 | −3.23 | .027 |
+| Salience–Default, within Default | +.26, +.25 | .057 | +2.50, +2.64 | .06 |
+
+Same picture as before, slightly sharper: association networks (Control, Default) more coupled with severity,
+sensory/attention networks (Visual, Somatomotor, Salience) less. Top regions are mostly medial/dorsal prefrontal
+and parietal Default regions plus right somatomotor cortex.
+
+**Transformer v2** (deconf. + age/sex; `outputs/n111/deep/`)
+
+| Variant | CN vs AD AUC | CDR-SB r | CN/MCI/AD bal. acc. |
+|---|---|---|---|
+| A: full FC rows | .774 | .375 | .446 |
+| B: network-summary FC + time-window augmentation | .639 | .202 | .382 |
+| C: full FC rows + time-window augmentation | **.836** | **.400** | .436 |
+| Logistic / ridge on FC (for reference) | .778 | .330 | .399 |
+
+The full-FC-row transformer is about as good as the linear model (A) or numerically better (C). At n = 117,
+A was best (.805) and C slightly lower (.78), so the A-vs-C ordering is within run-to-run noise. No paired test
+vs the linear model has been run at n = 111; at n = 117 the difference was not significant.
 
 ## Denoising and tangent-space FC (n = 117, 2026-12-04)
 
