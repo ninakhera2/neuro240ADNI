@@ -6,3 +6,7 @@ scipy>=1.11
 nibabel>=5.2
 nilearn>=0.10
 pyyaml>=6.0
+antspyx>=0.6
+dcm2niix
+matplotlib>=3.8
+statsmodels>=0.14
